@@ -1,0 +1,10 @@
+{
+  "Open_Palm":  {"enabled": true, "action": "open_application", "target": "local", "parameters": {"application": "firefox"}},
+  "Closed_Fist": {"enabled": true, "action": "interrupt", "target": "neo", "parameters": {}},
+  "Victory":  {"enabled": true, "action": "activate_microphone", "target": "neo", "parameters": {}},
+  "Thumb_Up": {"enabled": false, "action": "open_application", "target": "local", "parameters": {"application": "calculator"}},
+  "Thumb_Down": {"enabled": false, "action": "noop", "target": "neo", "parameters": {}},
+  "Pointing_Up": {"enabled": false, "action": "open_application", "target": "local", "parameters": {"application": "vscode"}},
+  "ILoveYou": {"enabled": false, "action": "noop", "target": "neo", "parameters": {}}
+
+}

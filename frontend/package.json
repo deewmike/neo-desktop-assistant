@@ -1,0 +1,1 @@
+{"name":"neo-renderer","version":"0.1.0","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"three":"0.180.0","plotly.js-basic-dist-min":"3.1.0","katex":"0.16.22","mermaid":"11.12.0"},"devDependencies":{"vite":"6.4.1"}}

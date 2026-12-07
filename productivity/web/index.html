@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NEO · Productivity</title><link rel="stylesheet" href="/design-system.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/finance.css"><link rel="stylesheet" href="/home.css"><script src="/app.js" defer></script></head><body><header><div><span class="brand">NEO <small> / PRODUCTIVITY</small></span><p id="status">Local workspace</p></div><nav><button id="homeTab">Home</button><button id="timerTab">Timer <span id="timerIndicator" hidden>●</span></button><button id="calendarTab">Calendar</button><button id="mailTab">Email</button><button id="routinesTab">Routines</button><button id="clipboardTab">Smart Clipboard</button><button id="financeTab" hidden>Finance</button><a id="renderLink" href="http://127.0.0.1:8765/">3D Workspace ↗</a></nav></header><main><div id="error" role="alert"></div>
+<section id="neoHome" data-core-state="offline" hidden>
+  <div class="home-shell">
+    <canvas id="matrixRain" aria-hidden="true"></canvas>
+    <div class="home-hero">
+      <div class="home-intro">
+        <span class="home-prompt" aria-hidden="true">›_</span>
+        <h1 aria-label="Wake up, Neo...">
+          <span id="neoWakeText" aria-hidden="true">Wake up,</span>
+          <span id="neoWakeName" aria-hidden="true">Neo.</span>
+        </h1>
+        <p>Type a request in the NEO terminal or use <code>/mic</code> to speak.</p>
+      </div>
+      <figure class="home-core">
+        <div class="home-core-frame">
+          <canvas id="neoCore" width="500" height="500" aria-hidden="true"></canvas>
+        </div>
+        <figcaption class="home-core-caption">
+          <span class="home-caption-label">NEO Core</span>
+          <span id="neoCoreState" role="status" aria-live="polite">Connecting…</span>
+        </figcaption>
+      </figure>
+      <div class="home-tools">
+        <div class="home-shortcuts">
+          <h2>Quick access</h2>
+          <button type="button" data-nav="calendar">
+            <span>Calendar</span><span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" data-nav="routines">
+            <span>Routines</span><span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="home-effects">
+          <label for="neoEffects">Visual effects</label>
+          <select id="neoEffects">
+            <option value="full">Full</option>
+            <option value="reduced">Reduced</option>
+            <option value="off">Off</option>
+          </select>
+          <button id="rainToggle" type="button" aria-pressed="true"><span>Digital Rain</span><span aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="home-overview" aria-label="Overview">
+      <article>
+        <h2>Local time</h2>
+        <p class="home-value" id="neoClock">—</p>
+        <p id="neoDate">—</p>
+      </article>
+      <article>
+        <h2>Active timers</h2>
+        <p class="home-value" id="neoTimers">—</p>
+        <button type="button" data-nav="timers">Manage timers <span aria-hidden="true">↗</span></button>
+      </article>
+      <article>
+        <h2>Enabled routines</h2>
+        <p class="home-value" id="neoRoutines">—</p>
+        <button type="button" data-nav="routines">View routines <span aria-hidden="true">↗</span></button>
+      </article>
+      <article>
+        <h2>Connection</h2>
+        <p class="home-value home-connection" id="neoHealth">—</p>
+        <p>Productivity service</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="timersPanel" hidden><h2>Timer</h2><form id="timerForm"><label>Name<input name="name" maxlength="120" placeholder="Pasta"></label><label>Duration in minutes<input name="minutes" type="number" min="1" max="525600" required></label><label>Message<input name="message" maxlength="500" placeholder="Check the pasta"></label><button class="primary">Start timer</button></form><div id="timersList"></div></section><section id="calendar"><div class="toolbar"><div><small>PERSONAL AGENDA</small><h1 id="month"></h1></div><div><button id="prev">←</button><button id="today">Today</button><button id="next">→</button></div></div><div class="layout"><div><div class="week" id="week"></div><div class="grid" id="grid"></div></div><aside><h2 id="selected"></h2><div id="dayItems"></div><h2 id="editTitle">New event</h2><form id="eventForm"><label>Type<select name="kind"><option value="event">Event</option><option value="reminder">Reminder</option></select></label><label>Title<input name="title" required maxlength="250"></label><label>Start<input type="datetime-local" name="start" required></label><label>End (optional)<input type="datetime-local" name="end"></label><label>Notification (optional)<input type="datetime-local" name="notify"></label><label>Note<textarea name="notes" maxlength="4000"></textarea></label>
+<label id="scopeRow" hidden>Edit<select id="editScope"><option value="single">This occurrence</option><option value="future">This and future occurrences</option><option value="series">Entire series</option></select></label>
+<div id="recurrenceFields">
+<label>Quick recurrence<select id="repeatPreset"><option value="">Custom or none</option><option value="DAILY">Daily</option><option value="WEEKLY">Weekly</option><option value="MONTHLY">Monthly</option><option value="YEARLY">Yearly</option></select></label>
+<div id="repeatQuick" hidden>
+<label>Repeat every <input id="repeatInterval" type="number" min="1" max="366" step="1" value="1"></label>
+<label id="repeatDaysRow" hidden>Days of the week<select id="repeatDays" multiple size="7"><option value="MO">Monday</option><option value="TU">Tuesday</option><option value="WE">Wednesday</option><option value="TH">Thursday</option><option value="FR">Friday</option><option value="SA">Saturday</option><option value="SU">Sunday</option></select></label>
+<label>End on <input id="repeatUntil" type="date"></label>
+<label>Or end after (occurrences)<input id="repeatCount" type="number" min="1" max="10000" step="1"></label>
+</div>
+<label>Recurrence rule<input name="rrule" maxlength="500" placeholder="FREQ=WEEKLY;BYDAY=MO,TH"></label>
+<small>For example, add ;COUNT=5 for five occurrences or ;UNTIL=20261220 to end on December 20.</small>
+</div>
+<label>Reminder lead time in minutes<input name="notify_minutes" type="number" min="0" max="10080" step="1"></label>
+<button class="primary">Save</button><button type="button" id="clearEvent">Cancel</button></form></aside></div><p id="agendaResult" role="status"></p><section id="exceptionsPanel" hidden><h2>Series exceptions</h2><div id="exceptions"></div></section><h2>Notifications</h2><div id="notifications"></div></section><section id="mail" hidden><small>GMAIL / PRIVATE WORKSPACE</small><h1>Email</h1><p id="mailStatus"></p><div class="layout mailLayout"><div><form id="searchForm" class="toolbar"><input name="q" value="is:unread" aria-label="Search Gmail"><button> Search </button></form><div id="messages"></div><article id="message"></article></div><aside><h2>New email</h2><form id="draftForm"><label>Recipient<input name="recipient" type="email" required></label><label>Subject<input name="subject" maxlength="250" required></label><label>Message<textarea name="body" required maxlength="12000" rows="7"></textarea></label><button class="primary">Save draft</button></form><h2>Local drafts</h2><div id="drafts"></div></aside></div></section><section id="routines" hidden><small>PERSONAL ROUTINES</small><h1>Routine</h1><p>Create action sequences and trigger them with your own phrases.</p><div class="layout"><div><div class="toolbar"><h2>Your routines</h2><button id="routineNew" type="button">New routine</button></div><div id="routineList"></div><h2>Run history</h2><div id="routineRuns"></div></div><aside><h2 id="routineEditTitle">New routine</h2><form id="routineForm"><label>Name<input name="name" required maxlength="150"></label><label>Description<textarea name="description"></textarea></label><label>Trigger phrases, one per line<textarea name="triggers" required></textarea></label><label><input name="enabled" type="checkbox" checked> Enabled</label><label>On error<select name="error_policy"><option value="stop">Stop the routine</option><option value="continue">Continue to the next action</option></select></label><h2>Actions</h2><div id="routineSteps"></div><button id="routineAddStep" type="button">Add action</button><div class="routineActions"><button class="primary">Save</button><button id="routinePreview" type="button">Preview</button><button id="routineReset" type="button">Cancel</button></div><div id="routinePreviewResult" role="status"></div></form></aside></div></section>
+<section id="clipboardPanel" hidden>
+  <h1>Smart Clipboard</h1>
+  <form id="clipboardControls" class="toolbar">
+    <label>Device <select id="clipboardDevice"></select></label>
+    <label>Sync <select id="clipboardMode"><option value="off">Paused</option><option value="private">Private · in RAM</option><option value="history">Save history</option></select></label>
+    <label><input id="clipboardCloud" type="checkbox"> Allow model access on request</label>
+    <button class="primary">Apply</button>
+  </form>
+  <p id="clipboardStatus" role="status"></p>
+  <form id="clipboardSearch" class="toolbar">
+    <label>Search <input id="clipboardQuery" maxlength="150"></label>
+    <button>Search / Refresh</button>
+    <button id="clipboardClear" type="button">Clear history</button>
+  </form>
+  <div id="clipboardHistory"></div>
+</section>
+<section id="financePanel" hidden>
+  <h1>Finance</h1>
+  <div class="toolbar">
+    <label><input id="financeLocal" type="checkbox" disabled> Local access</label>
+    <label><input id="financeCloud" type="checkbox" disabled> Allow Gemini to interpret finance requests</label>
+    <label>Chart range <select id="financeRange" disabled><option value="1d">1 day</option><option value="5d">5 days</option><option value="1m" selected>1 month</option><option value="1y">1 year</option><option value="max">Available history</option></select></label>
+    <button id="financeRefresh" type="button" disabled>Refresh data</button>
+  </div>
+  <p id="financeStatus" role="status"></p>
+  <p id="financeUpdated"></p>
+  <div id="financeChart" hidden></div>
+  <div id="financeDetails" hidden></div>
+</section>
+<script src="/finance.js" defer></script><script src="/clipboard.js" defer></script><script src="/routines.js" defer></script><script src="/timers.js" defer></script><script src="/neo-core.js" defer></script><script src="/home.js" defer></script></main></body></html>

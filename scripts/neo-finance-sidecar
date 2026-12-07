@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+root=$(cd -- "$(dirname -- "$0")/.." && pwd)
+state="${NEO_FINANCE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/neo-finance}"
+pin=f1c208539350525d368afad4e520e65693edc82c
+mkdir -p -m 700 -- "$state"
+if [[ ! -O "$state" || -L "$state" ]]; then
+    echo "Finance requires a private state directory" >&2
+    exit 1
+fi
+chmod 700 -- "$state"
+cd -- "$state"
+exec 9>launcher.lock
+if ! flock -n 9; then
+    echo "Another Finance launcher command is running" >&2
+    exit 1
+fi
+
+stop_server() {
+    # Reused PID files cannot be allowed to signal an unrelated process.
+    if [[ -f data/server.pid ]]; then
+        pid=$(<data/server.pid)
+        if [[ "$pid" =~ ^[0-9]+$ && -r "/proc/$pid/cmdline" ]] &&
+            [[ "$(readlink "/proc/$pid/cwd" || true)" == "$PWD" ]] &&
+            [[ "$(tr '\0' ' ' < "/proc/$pid/cmdline")" == *" -m trade_republic_uapi.cli --background --port "* ]]; then
+            kill -TERM "$pid"
+        fi
+        rm -f -- data/server.pid
+    fi
+}
+
+case "${1:-}" in
+    install)
+        if [[ -e upstream || -e venv ]]; then
+            echo "Finance sidecar already exists. Use a fresh NEO_FINANCE_HOME to install again." >&2
+            exit 1
+        fi
+        # On failure remove only the installation paths created by this command.
+        trap 'rm -rf -- upstream venv' EXIT
+        git clone https://github.com/4strium/trade-republic-uapi.git upstream
+        git -C upstream checkout --detach "$pin"
+        python3 "$root/scripts/patch_trade_republic.py" upstream
+        python3 -m venv venv
+        venv/bin/python -m pip install ./upstream
+        venv/bin/python -m playwright install --only-shell chromium
+        trap - EXIT
+        ;;
+    login)
+        [[ -x venv/bin/python ]]
+        stop_server
+        rm -f -- data/api.key.new
+        exec venv/bin/python -m trade_republic_uapi.cli
+        ;;
+    stop|logout)
+        stop_server
+        if [[ "$1" == logout ]]; then
+            rm -f -- data/auth.json data/api.key data/api.key.new
+        fi
+        ;;
+    *)
+        echo "Usage: $0 install|login|stop|logout" >&2
+        exit 2
+        ;;
+esac

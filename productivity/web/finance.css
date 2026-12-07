@@ -1,0 +1,37 @@
+#financePanel {
+  --finance-green: #00ff41;
+}
+
+.finance-table {
+  overflow-x: auto;
+}
+
+.finance-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.finance-table th,
+.finance-table td {
+  padding: .55rem;
+  text-align: left;
+  border-bottom: 1px solid #153d22;
+}
+
+#financeChart canvas {
+  width: 100%;
+  height: auto;
+  max-height: 12rem;
+  border: 1px solid #153d22;
+}
+
+#financeAllocation label {
+  display: grid;
+  gap: .3rem;
+  margin-block: .6rem;
+}
+
+#financeAllocation progress {
+  width: min(100%, 32rem);
+  accent-color: var(--finance-green);
+}

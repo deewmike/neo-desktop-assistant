@@ -1,0 +1,1 @@
+"""NEO local declarative renderer."""

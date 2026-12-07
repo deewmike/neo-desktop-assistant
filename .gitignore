@@ -1,0 +1,47 @@
+# Ambienti e file generati
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+/frontend/node_modules/
+/frontend/dist/
+
+# Configurazioni e dati privati
+.env
+.env.*
+*.env
+*.env.*
+!/.env.example
+/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.pem
+*.key
+credentials.json
+client_secret*.json
+token.json
+tokens.json
+
+# Modelli e firmware da installare in locale
+/models/
+/wakeword_models/
+/tools/ps5_camera/firmware.bin
+
+# Risultati riproducibili e copie di lavoro
+/benchmarks/results*.csv
+*.bak
+*.orig
+*.swp
+*~
+neo_backup_*.zip

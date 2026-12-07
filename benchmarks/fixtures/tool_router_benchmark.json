@@ -1,0 +1,546 @@
+{
+  "calibration": [
+    {
+      "expected": "conversation",
+      "text": "salve neo"
+    },
+    {
+      "expected": "conversation",
+      "text": "come va oggi?"
+    },
+    {
+      "expected": "conversation",
+      "text": "ok grazie per il tuo aiuto"
+    },
+    {
+      "expected": "conversation",
+      "text": "ci vediamo più tardi"
+    },
+    {
+      "expected": "conversation",
+      "text": "ti ringrazio, buona serata"
+    },
+    {
+      "expected": "basic",
+      "text": "qual è il significato della parola algoritmo?"
+    },
+    {
+      "expected": "basic",
+      "text": "spiegami la fotosintesi"
+    },
+    {
+      "expected": "basic",
+      "text": "chi era giulio cesare?"
+    },
+    {
+      "expected": "basic",
+      "text": "quanto fa quindici per tre?"
+    },
+    {
+      "expected": "basic",
+      "text": "in che anno è caduto il muro di Berlino?"
+    },
+    {
+      "expected": "calendar",
+      "text": "aggiungi una riunione lunedì alle 15"
+    },
+    {
+      "expected": "calendar",
+      "text": "mi fai vedere gli appuntamenti di questa settimana?"
+    },
+    {
+      "expected": "calendar",
+      "text": "sposta la visita a domani alle 14"
+    },
+    {
+      "expected": "calendar",
+      "text": "a che ora ho lezione venerdì?"
+    },
+    {
+      "expected": "calendar",
+      "text": "programma un corso settimanale in agenda"
+    },
+    {
+      "expected": "desktop",
+      "text": "lancia il browser"
+    },
+    {
+      "expected": "desktop",
+      "text": "apri la cartella download"
+    },
+    {
+      "expected": "desktop",
+      "text": "crea un file di testo chiamato prova"
+    },
+    {
+      "expected": "desktop",
+      "text": "fammi leggere il contenuto di appunti.txt"
+    },
+    {
+      "expected": "desktop",
+      "text": "apri il terminale sul pc"
+    },
+    {
+      "expected": "visual",
+      "text": "visualizza un albero tridimensionale"
+    },
+    {
+      "expected": "visual",
+      "text": "aggiungi tre sedie al rendering"
+    },
+    {
+      "expected": "visual",
+      "text": "genera un grafico a linee"
+    },
+    {
+      "expected": "visual",
+      "text": "mostrami un modello 3d di un cane"
+    },
+    {
+      "expected": "visual",
+      "text": "crea un diagramma di flusso"
+    },
+    {
+      "expected": "research",
+      "text": "trova sul web le ultime notizie"
+    },
+    {
+      "expected": "research",
+      "text": "cerca online quali sono i prezzi attuali"
+    },
+    {
+      "expected": "research",
+      "text": "che meteo è previsto per oggi?"
+    },
+    {
+      "expected": "research",
+      "text": "cerca fonti aggiornate sul cambiamento climatico"
+    },
+    {
+      "expected": "research",
+      "text": "verifica su internet quanto costa il treno"
+    },
+    {
+      "expected": "email",
+      "text": "mostrami le ultime email ricevute"
+    },
+    {
+      "expected": "email",
+      "text": "controlla la posta elettronica"
+    },
+    {
+      "expected": "email",
+      "text": "trova il messaggio di mia madre nella casella email"
+    },
+    {
+      "expected": "email",
+      "text": "prepara una bozza per rispondere alla mail"
+    },
+    {
+      "expected": "email",
+      "text": "leggi le nuove email"
+    },
+    {
+      "expected": "memory",
+      "text": "che cosa sai di me?"
+    },
+    {
+      "expected": "memory",
+      "text": "ricordi dove vado a scuola?"
+    },
+    {
+      "expected": "memory",
+      "text": "cosa ti avevo raccontato del lavoro?"
+    },
+    {
+      "expected": "memory",
+      "text": "trova nei ricordi il nome del mio professore"
+    },
+    {
+      "expected": "memory",
+      "text": "ricordi il mio colore preferito?"
+    },
+    {
+      "expected": "system",
+      "text": "controlla quanta memoria rimane nel pc"
+    },
+    {
+      "expected": "system",
+      "text": "quanto è pieno il disco del computer?"
+    },
+    {
+      "expected": "system",
+      "text": "che ora è a Londra?"
+    },
+    {
+      "expected": "system",
+      "text": "quanta cpu sto usando?"
+    },
+    {
+      "expected": "system",
+      "text": "mostra le informazioni hardware del sistema"
+    },
+    {
+      "expected": "vision",
+      "text": "guarda con la telecamera"
+    },
+    {
+      "expected": "vision",
+      "text": "che cosa c’è davanti alla webcam?"
+    },
+    {
+      "expected": "vision",
+      "text": "leggi ciò che sto mostrando in camera"
+    },
+    {
+      "expected": "vision",
+      "text": "quante persone sono inquadrate?"
+    },
+    {
+      "expected": "vision",
+      "text": "descrivi le immagini della videocamera"
+    },
+    {
+      "expected": "deep",
+      "text": "dimostra in modo rigoroso questo teorema"
+    },
+    {
+      "expected": "deep",
+      "text": "analizza il problema complesso passo per passo"
+    },
+    {
+      "expected": "deep",
+      "text": "esamina la correttezza della soluzione"
+    },
+    {
+      "expected": "deep",
+      "text": "confronta approfonditamente le strategie per risolvere il problema"
+    },
+    {
+      "expected": "deep",
+      "text": "deriva la formula a partire dalle ipotesi"
+    },
+    {
+      "expected": null,
+      "text": "boh"
+    },
+    {
+      "expected": null,
+      "text": "quello di prima"
+    },
+    {
+      "expected": null,
+      "text": "aspetta un attimo"
+    },
+    {
+      "expected": null,
+      "text": "sì"
+    },
+    {
+      "expected": null,
+      "text": "no"
+    },
+    {
+      "expected": null,
+      "text": "come?"
+    },
+    {
+      "expected": null,
+      "text": "cosa intendi?"
+    },
+    {
+      "expected": null,
+      "text": "il prossimo"
+    },
+    {
+      "expected": null,
+      "text": "ripeti"
+    },
+    {
+      "expected": null,
+      "text": "di nuovo"
+    },
+    {
+      "expected": null,
+      "text": "va bene"
+    },
+    {
+      "expected": null,
+      "text": "spiegati meglio"
+    },
+    {
+      "expected": null,
+      "text": "non lo so"
+    },
+    {
+      "expected": null,
+      "text": "uno due tre"
+    },
+    {
+      "expected": null,
+      "text": "quel coso lì"
+    }
+  ],
+  "control": [
+    {
+      "expected": "conversation",
+      "text": "ehi neo, ci sei?"
+    },
+    {
+      "expected": "conversation",
+      "text": "buonasera, come va?"
+    },
+    {
+      "expected": "conversation",
+      "text": "grazie, a dopo"
+    },
+    {
+      "expected": "conversation",
+      "text": "buongiorno neo"
+    },
+    {
+      "expected": "conversation",
+      "text": "piacere di sentirti"
+    },
+    {
+      "expected": "basic",
+      "text": "perché il cielo è blu?"
+    },
+    {
+      "expected": "basic",
+      "text": "chi ha inventato il telefono?"
+    },
+    {
+      "expected": "basic",
+      "text": "quanto fa nove più quattordici?"
+    },
+    {
+      "expected": "basic",
+      "text": "spiegami cosa sono i vulcani"
+    },
+    {
+      "expected": "basic",
+      "text": "qual è la montagna più alta del mondo?"
+    },
+    {
+      "expected": "calendar",
+      "text": "segna una visita dal dentista venerdì alle quattro"
+    },
+    {
+      "expected": "calendar",
+      "text": "ho qualcosa da fare domani mattina?"
+    },
+    {
+      "expected": "calendar",
+      "text": "inserisci ASDI ogni martedì alle otto"
+    },
+    {
+      "expected": "calendar",
+      "text": "quando sono libero questa settimana?"
+    },
+    {
+      "expected": "calendar",
+      "text": "elimina il mio appuntamento di giovedì"
+    },
+    {
+      "expected": "desktop",
+      "text": "apri firefox"
+    },
+    {
+      "expected": "desktop",
+      "text": "mostrami i documenti scaricati"
+    },
+    {
+      "expected": "desktop",
+      "text": "apri il file prova.py con vscode"
+    },
+    {
+      "expected": "desktop",
+      "text": "scrivi una nota sul desktop"
+    },
+    {
+      "expected": "desktop",
+      "text": "cosa c’è nella cartella immagini?"
+    },
+    {
+      "expected": "visual",
+      "text": "fammi vedere una casa in tre dimensioni"
+    },
+    {
+      "expected": "visual",
+      "text": "mostra una macchina in 3d"
+    },
+    {
+      "expected": "visual",
+      "text": "disegna una scena con due alberi"
+    },
+    {
+      "expected": "visual",
+      "text": "crea un grafico delle temperature"
+    },
+    {
+      "expected": "visual",
+      "text": "metti un tavolo nella scena"
+    },
+    {
+      "expected": "research",
+      "text": "trova online le notizie di oggi"
+    },
+    {
+      "expected": "research",
+      "text": "che tempo farà domani a Roma?"
+    },
+    {
+      "expected": "research",
+      "text": "cerca su internet fonti su intelligenza artificiale"
+    },
+    {
+      "expected": "research",
+      "text": "verifica sul web questa notizia"
+    },
+    {
+      "expected": "research",
+      "text": "quanto costa oggi il petrolio?"
+    },
+    {
+      "expected": "email",
+      "text": "controlla se mi ha scritto marco"
+    },
+    {
+      "expected": "email",
+      "text": "leggimi la posta non letta"
+    },
+    {
+      "expected": "email",
+      "text": "scrivi una bozza per il professore"
+    },
+    {
+      "expected": "email",
+      "text": "trova la mail con la fattura"
+    },
+    {
+      "expected": "email",
+      "text": "apri la casella di posta"
+    },
+    {
+      "expected": "memory",
+      "text": "qual è il mio libro preferito?"
+    },
+    {
+      "expected": "memory",
+      "text": "cosa ti ho detto sul mio esame?"
+    },
+    {
+      "expected": "memory",
+      "text": "ti ricordi il nome del mio gatto?"
+    },
+    {
+      "expected": "memory",
+      "text": "cerca nei ricordi cosa ho deciso"
+    },
+    {
+      "expected": "memory",
+      "text": "cosa sai delle mie preferenze?"
+    },
+    {
+      "expected": "system",
+      "text": "quanta ram libera ho?"
+    },
+    {
+      "expected": "system",
+      "text": "quanto spazio c’è sul disco?"
+    },
+    {
+      "expected": "system",
+      "text": "che processore monta il mio pc?"
+    },
+    {
+      "expected": "system",
+      "text": "che ore sono a Tokyo?"
+    },
+    {
+      "expected": "system",
+      "text": "mostrami lo stato della cpu"
+    },
+    {
+      "expected": "vision",
+      "text": "dimmi cosa vedi dalla webcam"
+    },
+    {
+      "expected": "vision",
+      "text": "leggi quello che mostro alla camera"
+    },
+    {
+      "expected": "vision",
+      "text": "guarda cosa ho in mano"
+    },
+    {
+      "expected": "vision",
+      "text": "ci sono persone davanti alla telecamera?"
+    },
+    {
+      "expected": "vision",
+      "text": "descrivi la mia scrivania con la webcam"
+    },
+    {
+      "expected": "deep",
+      "text": "dimostra questo teorema matematico"
+    },
+    {
+      "expected": "deep",
+      "text": "analizza formalmente la complessità di questo algoritmo"
+    },
+    {
+      "expected": "deep",
+      "text": "confronta in dettaglio le prove di correttezza"
+    },
+    {
+      "expected": "deep",
+      "text": "trova una dimostrazione rigorosa passo passo"
+    },
+    {
+      "expected": "deep",
+      "text": "risolvi il problema avanzato spiegando ogni passaggio"
+    },
+    {
+      "expected": null,
+      "text": "ok"
+    },
+    {
+      "expected": null,
+      "text": "cosa?"
+    },
+    {
+      "expected": null,
+      "text": "non così"
+    },
+    {
+      "expected": null,
+      "text": "il primo"
+    },
+    {
+      "expected": null,
+      "text": "fammi sapere"
+    },
+    {
+      "expected": null,
+      "text": "questo"
+    },
+    {
+      "expected": null,
+      "text": "aspetta"
+    },
+    {
+      "expected": null,
+      "text": "continua"
+    },
+    {
+      "expected": null,
+      "text": "dimmi"
+    },
+    {
+      "expected": null,
+      "text": "un attimo"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""NEO Smart Clipboard."""

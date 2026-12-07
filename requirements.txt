@@ -1,0 +1,28 @@
+# NEO: dipendenze condivise per l'avvio integrato main_productivity.py
+httpx>=0.27,<1
+python-dotenv>=1,<2
+pydantic>=2.7,<3
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+websockets>=12,<16
+numpy>=1.26
+onnxruntime>=1.20
+tokenizers>=0.20
+huggingface-hub>=0.27
+piper-tts>=1.3.0
+sounddevice>=0.4.6
+sherpa-onnx
+torch
+silero-vad
+mediapipe>=0.10.21,<0.11
+opencv-contrib-python>=4.8,<5
+google-api-python-client>=2.150,<3
+google-auth-oauthlib>=1.2,<2
+google-auth-httplib2>=0.2,<1
+python-dateutil>=2.9,<5
+# Wake word Hey Neo
+openwakeword>=0.4,<1
+# Backend opzionale: installare pywhispercpp solo se utilizzato.
+# Provider legacy conservati per compatibilità con configurazioni esistenti.
+groq
+ollama
